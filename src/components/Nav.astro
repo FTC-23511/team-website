@@ -92,7 +92,7 @@ const newTab = (label: string) => `${label} (opens in a new tab)`;
   </div>
 </header>
 
-<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu data-lenis-prevent hidden>
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu hidden>
   <div class="mm-head">
     <a class="brand" href="/" aria-label={`${team.name}, FTC Team #${team.number}, home`}>
       <img class="logo" src="/brand/logo-name-white.png" alt="" width="101" height="52" />
@@ -623,9 +623,6 @@ const newTab = (label: string) => `${label} (opens in a new tab)`;
     openBtn.setAttribute('aria-expanded', String(open));
     behind.forEach((el) => (el.inert = open));
     document.body.style.overflow = open ? 'hidden' : '';
-    const lenis = (window as unknown as { lenis?: { stop(): void; start(): void } }).lenis;
-    if (open) lenis?.stop();
-    else lenis?.start();
     // If the window has widened past the phone layout, the Menu button is gone: focus returns to the home link.
     const back = openBtn.getClientRects().length ? openBtn : document.querySelector<HTMLElement>('[data-header] .brand');
     (open ? closeBtn : back)?.focus({ preventScroll: true });

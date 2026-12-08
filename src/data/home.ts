@@ -49,14 +49,18 @@ export type Sponsor = {
   darkMono?: 'plain' | 'silhouette';
   grow?: number;
 };
-export const sponsorTiers: { tier: string; size: 'xl' | 'l' | 'm' | 's'; sponsors: Sponsor[] }[] = [
+// linked: whether the tier's logos link to the sponsor's site. Silver and up do; Bronze logos are shown but not
+// linked. Bronze hrefs stay filled in so a sponsor that moves up a tier is linked without another lookup.
+export const sponsorTiers: { tier: string; size: 'xl' | 'l' | 'm' | 's'; linked: boolean; sponsors: Sponsor[] }[] = [
   {
     tier: 'Platinum',
+    linked: true,
     size: 'xl',
     sponsors: [{ name: 'Gene Haas Foundation', logo: '/images/sponsors/gene-haas-foundation.webp', href: 'https://ghaasfoundation.org/content/ghf/en/home.html', compact: true, ratio: 1.0, grow: 1.5 }],
   },
   {
     tier: 'Diamond',
+    linked: true,
     size: 'l',
     sponsors: [
       { name: 'Amazon Robotics', logo: '/images/sponsors/amazon-robotics.svg', href: 'https://www.aboutamazon.com/news/tag/robotics', ratio: 3.214, grow: 1.35 },
@@ -65,6 +69,7 @@ export const sponsorTiers: { tier: string; size: 'xl' | 'l' | 'm' | 's'; sponsor
   },
   {
     tier: 'Gold',
+    linked: true,
     size: 'm',
     sponsors: [
       { name: 'FIRST Washington', logo: '/images/sponsors/first-washington.webp', href: 'https://firstwa.org/', ratio: 5.039 },
@@ -80,6 +85,7 @@ export const sponsorTiers: { tier: string; size: 'xl' | 'l' | 'm' | 's'; sponsor
   },
   {
     tier: 'Silver',
+    linked: true,
     size: 's',
     sponsors: [
       { name: 'Swyft Robotics', logo: '/images/sponsors/swyft-robotics.webp', href: 'https://swyftrobotics.com/', ratio: 4.812, darkMono: 'silhouette' },
@@ -90,6 +96,7 @@ export const sponsorTiers: { tier: string; size: 'xl' | 'l' | 'm' | 's'; sponsor
   },
   {
     tier: 'Bronze',
+    linked: false,
     size: 's',
     sponsors: [
       { name: 'Tektite', logo: '/images/sponsors/tektite.webp', href: 'https://tektitebiz.com/', compact: true, caption: true, ratio: 0.644 },

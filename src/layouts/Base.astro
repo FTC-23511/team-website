@@ -81,18 +81,6 @@ const ogImage = new URL(image, Astro.site);
     <!-- Real-visitor page speed, reported to the team's Vercel project (Speed Insights). -->
     <SpeedInsights />
     <script>
-      import Lenis from 'lenis';
-
-      // Smooth, weighted page scrolling. Reduced-motion visitors keep native scrolling.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        (window as unknown as { lenis?: Lenis }).lenis = new Lenis({
-          lerp: 0.09,
-          autoRaf: true,
-          // In-page links land clear of the sticky header through the content's scroll-margin-top.
-          anchors: true,
-        });
-      }
-
       // Sponsor logos: once the pointer touches one, it stays in color for at least 0.6s, and 0.35s
       // after the pointer leaves, so sweeping across the wall leaves a short trail of color.
       if (matchMedia('(hover: hover) and (pointer: fine)').matches) {

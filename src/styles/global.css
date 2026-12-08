@@ -14,7 +14,6 @@
   descent-override: 22.52%;
   line-gap-override: 0%;
 }
-@import 'lenis/dist/lenis.css';
 
 /* Solvers Dark Theme (coolors.co/u/seattle_solvers). The site is dark only. */
 :root {

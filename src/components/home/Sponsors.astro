@@ -11,7 +11,8 @@ const side: Record<string, number> = { xl: 168, l: 118, m: 84, s: 62 };
 const logos = sponsorTiers.flatMap((t) =>
   t.sponsors.map((s) => {
     const h = Math.round(side[t.size] / Math.pow(s.ratio, 0.42));
-    return { ...s, h, w: Math.round(h * s.ratio) };
+    // Only Silver and up link out; an empty href renders the mark without a link.
+    return { ...s, href: t.linked ? s.href : '', h, w: Math.round(h * s.ratio) };
   }),
 );
 ---
