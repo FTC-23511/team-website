@@ -92,6 +92,7 @@ export const sponsorTiers: { tier: string; size: 'xl' | 'l' | 'm' | 's'; linked:
       { name: 'Ag-Grid Energy', logo: '/images/sponsors/ag-grid-energy.webp', href: 'https://aggridenergy.com/', ratio: 3.184, darkMono: 'silhouette' },
       { name: 'Fabworks', logo: '/images/sponsors/fabworks.webp', href: 'https://www.fabworks.com/', ratio: 6.507 },
       { name: 'AoPS Academy Bellevue', logo: '/images/sponsors/aops-academy-bellevue.webp', href: 'https://aopsacademy.org/campus/bellevue', compact: true, ratio: 1.053 },
+      { name: 'Bernard Law Group', logo: '/images/sponsors/bernard-law-group.webp', href: 'https://www.bernardlawgroup.com/', ratio: 8.278 },
     ],
   },
   {
@@ -101,6 +102,7 @@ export const sponsorTiers: { tier: string; size: 'xl' | 'l' | 'm' | 's'; linked:
     sponsors: [
       { name: 'Tektite', logo: '/images/sponsors/tektite.webp', href: 'https://tektitebiz.com/', compact: true, caption: true, ratio: 0.644 },
       { name: 'Online Metals', logo: '/images/sponsors/online-metals.webp', href: 'https://www.onlinemetals.com/', compact: true, ratio: 1.461 },
+      { name: 'Stanford Advanced Materials', logo: '/images/sponsors/stanford-advanced-materials.webp', href: 'https://www.samaterials.com/', ratio: 5.732 },
     ],
   },
 ];
