@@ -95,8 +95,9 @@ export const sponsorTiers: { tier: string; size: 'xl' | 'l' | 'm' | 's' | 'xs'; 
     tier: 'Bronze',
     size: 'xs',
     sponsors: [
-      { name: 'Tektite', logo: '/images/sponsors/tektite.webp', href: 'https://tektitebiz.com/', caption: true, ratio: 0.644 },
-      { name: 'Online Metals', logo: '/images/sponsors/online-metals.webp', href: 'https://www.onlinemetals.com/', ratio: 1.461 },
+      // Only Stanford Advanced Materials links out in Bronze (tektitebiz.com, onlinemetals.com stay unlinked here).
+      { name: 'Tektite', logo: '/images/sponsors/tektite.webp', href: '', caption: true, ratio: 0.644 },
+      { name: 'Online Metals', logo: '/images/sponsors/online-metals.webp', href: '', ratio: 1.461 },
       { name: 'Stanford Advanced Materials', logo: '/images/sponsors/stanford-advanced-materials.webp', href: 'https://www.samaterials.com/', ratio: 5.929, optical: 1.25, darkMono: 'silhouette' },
     ],
   },
