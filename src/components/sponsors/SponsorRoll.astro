@@ -30,7 +30,7 @@ import { sponsorStories, fabworksCode } from '../../data/sponsors';
                   return (
                     <li class="story">
                       <div class="mark">
-                        <SponsorLogo sponsor={t.linked ? s : { ...s, href: '' }} size={t.size} eager={i < 2} />
+                        <SponsorLogo sponsor={s} size={t.size} eager={i < 2} />
                       </div>
                       <div class="words">
                         <h3>{s.name}</h3>
@@ -52,7 +52,7 @@ import { sponsorStories, fabworksCode } from '../../data/sponsors';
               <ul role="list" class="logos" style={`--cell: ${cell.toFixed(2)}rem`}>
                 {t.sponsors.map((s) => (
                   <li>
-                    <SponsorLogo sponsor={t.linked ? s : { ...s, href: '' }} size={t.size} />
+                    <SponsorLogo sponsor={s} size={t.size} />
                   </li>
                 ))}
               </ul>

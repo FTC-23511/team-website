@@ -1,4 +1,4 @@
 {
-  "prompt": "Origin: sponsor logo supplied by the team (R.png, 700x483 PNG), 2026-10-12; transparent border trimmed, resized to fit 640px, webp.",
-  "createdAt": "2026-10-12T00:00:00.000Z"
+  "prompt": "Origin: sponsor logo supplied by the team (R.png, 700x483 PNG), 2026-10-12; transparent border trimmed, resized to fit 640px, webp (640x438); then re-exported from that file at 181x124, about 3x its largest drawn size (60x41 CSS px), with sharp (lanczos3), lossless webp.",
+  "createdAt": "2026-12-09T00:00:00.000Z"
 }

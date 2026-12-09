@@ -1,4 +1,4 @@
 {
-  "prompt": "Origin: sponsor logo supplied by the team (Stanford Advanced Materials PNG screenshot), 2026-12-09; white background made transparent (letter counters too, the white S in the blue box kept), trimmed, lossless webp.",
+  "prompt": "Origin: sponsor logo supplied by the team (2615x617 transparent PNG), 2026-12-07; transparent border trimmed, resized to fit 640px (640x108); then re-exported at 498x84 (~3x its largest drawn size 168x28 CSS px) with sharp (lanczos3), lossless webp.",
   "createdAt": "2026-12-09T00:00:00.000Z"
 }

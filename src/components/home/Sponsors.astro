@@ -12,8 +12,7 @@ import { wallSize } from '../sponsors/logoSize';
 const logos = sponsorTiers.flatMap((t) =>
   t.sponsors.map((s) => {
     const { width: w, height: h } = wallSize(s, t.size);
-    // Only Silver and up link out; an empty href renders the mark without a link.
-    return { ...s, href: t.linked ? s.href : '', h, w };
+    return { ...s, h, w };
   }),
 );
 ---
