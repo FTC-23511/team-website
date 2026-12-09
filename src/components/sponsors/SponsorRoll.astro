@@ -17,6 +17,8 @@ import { sponsorStories, fabworksCode } from '../../data/sponsors';
       const hasFabworks = t.sponsors.some((s) => s.name === fabworksCode.sponsor);
       // The logos in a row of stories share one height, so the names under them line up.
       const markH = Math.max(...t.sponsors.map((s) => logoSize(s, t.size).height));
+      // A logo wall's cells are as wide as its widest logo, so every logo shows at its full size.
+      const cell = Math.max(...t.sponsors.map((s) => logoSize(s, t.size).width)) + 1;
       return (
         <section class="tier" aria-labelledby={id}>
           <h2 id={id}>{t.tier}</h2>
@@ -47,7 +49,7 @@ import { sponsorStories, fabworksCode } from '../../data/sponsors';
                 })}
               </ul>
             ) : (
-              <ul role="list" class:list={['logos', `size-${t.size}`]}>
+              <ul role="list" class="logos" style={`--cell: ${cell.toFixed(2)}rem`}>
                 {t.sponsors.map((s) => (
                   <li>
                     <SponsorLogo sponsor={t.linked ? s : { ...s, href: '' }} size={t.size} />
@@ -149,17 +151,11 @@ import { sponsorStories, fabworksCode } from '../../data/sponsors';
   /* Gold, Silver, Bronze: logo walls, each mark centered in an even cell. */
   .logos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--cell), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--cell), 100%), 1fr));
     align-items: center;
     justify-items: center;
     gap: var(--s-6) var(--s-5);
     margin: 0;
-  }
-  .logos.size-m {
-    --cell: 11rem;
-  }
-  .logos.size-s {
-    --cell: 9rem;
   }
 
   /* The Fabworks discount, filed under Silver. */

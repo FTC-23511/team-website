@@ -1,19 +1,25 @@
 import type { Sponsor } from '../../data/home';
 
-// Each tier's logo box in rem, [width, height], following the sponsorship package's small, medium and large logo
-// benefit; square and round marks get a taller box so they carry as much ink as a wordmark.
-const BOX = {
-  xl: { wide: [17, 7.5], compact: [19, 9.2] },
-  l: { wide: [12.5, 5], compact: [14, 6.2] },
-  m: { wide: [9.2, 4], compact: [10, 5.2] },
-  s: { wide: [7.5, 3.25], compact: [7.5, 3.95] },
-} as const;
+// One rule sizes every sponsor logo, on the home page's logo wall and on the Sponsors page, so a logo's size always
+// says its tier: each tier is a step smaller than the one above it (Platinum xl, Diamond l, Gold m, Silver s,
+// Bronze xs). SIDE is the height, in px on the home wall, of a square mark in that tier. A wider mark is drawn
+// shorter and wider, height = side / ratio^0.42, so a long wordmark and a square badge in the same tier carry about
+// the same weight, and a logo's `optical` corrects for artwork that reads lighter or heavier than its box.
+const SIDE = { xl: 168, l: 118, m: 84, s: 62, xs: 48 } as const;
+const EXP = 0.42;
+// The Sponsors page draws the same marks at this fraction of their home-wall size, in rem.
+const PAGE_SCALE = 0.85;
 
-export type LogoTier = keyof typeof BOX;
+export type LogoTier = keyof typeof SIDE;
 
-/** How big a sponsor's logo is drawn on the Sponsors page, in rem: its tier's box, times its own `grow`, at its ratio. */
+/** A logo's size on the home page's logo wall, in px. */
+export function wallSize(s: Sponsor, tier: LogoTier) {
+  const height = (SIDE[tier] * (s.optical ?? 1)) / Math.pow(s.ratio, EXP);
+  return { width: Math.round(height * s.ratio), height: Math.round(height) };
+}
+
+/** A logo's size on the Sponsors page, in rem: its home-wall size scaled to the page, times its own `grow`. */
 export function logoSize(s: Sponsor, tier: LogoTier) {
-  const [w, h] = BOX[tier][s.compact ? 'compact' : 'wide'].map((v) => v * (s.grow ?? 1));
-  const width = Math.min(w, h * s.ratio);
-  return { width: +width.toFixed(3), height: +(width / s.ratio).toFixed(3) };
+  const height = ((SIDE[tier] * (s.optical ?? 1)) / Math.pow(s.ratio, EXP)) * PAGE_SCALE * (s.grow ?? 1) / 16;
+  return { width: +(height * s.ratio).toFixed(3), height: +height.toFixed(3) };
 }

@@ -231,17 +231,15 @@ components:
     backgroundColor: "{colors.light-ground-2}"
     textColor: "{colors.paper}"
   sponsor-logo-xl:
-    width: "17rem"
-    height: "7.5rem"
+    height: "8.93rem"
   sponsor-logo-l:
-    width: "12.5rem"
-    height: "5rem"
+    height: "6.27rem"
   sponsor-logo-m:
-    width: "9.2rem"
-    height: "4rem"
+    height: "4.46rem"
   sponsor-logo-s:
-    width: "7.5rem"
-    height: "3.25rem"
+    height: "3.29rem"
+  sponsor-logo-xs:
+    height: "2.55rem"
   drawing-plate:
     backgroundColor: "{colors.plate}"
     rounded: "{rounded.none}"
@@ -442,13 +440,13 @@ The light plate is a deliberate island: renders of black aluminum and carbon nee
 A panel one step above the ground with a dim night-2 sun rising from one edge. Sun numerals, figures and quotes, Ink 3 notes, cream-at-24% rules. Home readouts put the number first, the mono label under it, and a note last; the Worlds readout shows a placing with a small ordinal.
 
 ### Sponsor Logo Wall (home)
-"Thanks to our Sponsors!" shows every mark on the ink ground with no tier labels and no plates at rest. Tier sets each mark's area (Platinum > Diamond > Gold > Silver and Bronze), and each logo's aspect ratio decides how that area is spent. Marks rest in light monochrome: dark artwork inverts to light; artwork that is already light just goes gray; mid-tone wordmarks become white silhouettes; a mark with its own background goes gray. When a mark lights, a light Plate fades in behind it so dark lettering reads in its real colors, and its caption turns On Plate. Only a mark whose artwork carries no name gets a small mono caption.
+"Thanks to our Sponsors!" shows every mark on the ink ground with no tier labels and no plates at rest. Tier sets each mark's size, a step down each tier (Platinum > Diamond > Gold > Silver > Bronze; a square mark is 168, 118, 84, 62 and 48px tall), and each logo's aspect ratio decides how that size is spent: height is the tier's size divided by ratio^0.42. A logo's `optical` corrects artwork that reads lighter or heavier than its box (thin or sparse marks drawn larger, heavy bold ones smaller), set by eye against its tier. The home wall and the Our Sponsors page share this rule (`src/components/sponsors/logoSize.ts`). Marks rest in light monochrome: dark artwork inverts to light; artwork that is already light just goes gray; mid-tone wordmarks become white silhouettes; a mark with its own background goes gray. When a mark lights, a light Plate fades in behind it so dark lettering reads in its real colors, and its caption turns On Plate. Only a mark whose artwork carries no name gets a small mono caption.
 
 ### Sponsor Logo Crossfade (home)
 Each mark on the home wall rests in monochrome at 80% and cross-fades to its original colors on hover or keyboard focus: 0.65s in, 0.9s out, on `--ease-inout`, with the wall's light plate fading on the same timing. It is two stacked copies of the same file (a mono copy under a color copy), so the fade is a pure opacity crossfade; animating a filter through `invert()` would flash gray halfway. With a mouse, a touched logo is held lit for at least 0.6s after the pointer enters and 0.35s after it leaves, so a sweep leaves a short trail of color.
 
 ### Sponsor Roll (Our Sponsors)
-On the light ground, every logo in its own full colors with no plate and no monochrome. Each tier has a logo box in rem (wide marks XL 17 by 7.5, L 12.5 by 5, M 9.2 by 4, S 7.5 by 3.25; square and round marks get a taller box), the logo drawn at its own ratio inside it. A sponsor's `grow` scales its box on this page only: Gene Haas Foundation by 1.5, Amazon Robotics by 1.35. Under the pointer or keyboard focus a logo scales to 1.1 on `--dur`, `--ease`. Platinum and Diamond sponsors appear as stories: logo flush left (growing from its left edge) over or beside the sponsor's own words, logos in a row sharing one height. Gold, Silver and Bronze are logo walls on an even grid (11rem cells for M, 9rem for S, two columns on phones), each mark centered in its cell. The Fabworks discount sits in a strong-hairline box with a dashed mono code and a copy button.
+On the light ground, every logo in its own full colors with no plate and no monochrome. Logos follow the home wall's sizing at 0.85 of it, in rem (a square mark is 8.93, 6.27, 4.46, 3.29 and 2.55rem tall from Platinum down to Bronze), so a logo's size says its tier. A sponsor's `grow` scales its logo on this page only: Gene Haas Foundation by 1.5, Amazon Robotics by 1.35. Under the pointer or keyboard focus a logo scales to 1.1 on `--dur`, `--ease`. Platinum and Diamond sponsors appear as stories: logo flush left (growing from its left edge) over or beside the sponsor's own words, logos in a row sharing one height. Gold, Silver and Bronze are logo walls on an even grid (cells as wide as the tier's widest logo plus 1rem, two columns on phones), each mark centered in its cell. The Fabworks discount sits in a strong-hairline box with a dashed mono code and a copy button.
 
 The closing ask sits one step darker (Light Ground 2): "Join our sponsors", the line, a note, and a ruled "Want to help without a sponsorship?" block pointing to donations, with Sponsor us and Donate to us stacked on the right.
 
