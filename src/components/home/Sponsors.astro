@@ -56,7 +56,7 @@ const logos = sponsorTiers.flatMap((t) =>
             </>
           );
           return (
-            <li class:list={['logo', { opaque: s.opaque }, s.darkMono && `dm-${s.darkMono}`]}>
+            <li class:list={['logo', { opaque: s.opaque, bare: s.bare }, s.darkMono && `dm-${s.darkMono}`]}>
               {s.href ? (
                 <a
                   class="logo-hover"
@@ -160,6 +160,11 @@ const logos = sponsorTiers.flatMap((t) =>
     background: var(--plate);
     opacity: 0;
     transition: opacity 0.9s var(--ease-inout);
+  }
+  /* Artwork that already reads on the dark ground in its own colors lights without the plate. */
+  .logo.bare a::before,
+  .logo.bare > span::before {
+    display: none;
   }
   .caption {
     font-family: var(--font-mono);
