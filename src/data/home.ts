@@ -88,7 +88,6 @@ export const sponsorTiers: { tier: string; size: 'xl' | 'l' | 'm' | 's' | 'xs'; 
       { name: 'Ag-Grid Energy', logo: '/images/sponsors/ag-grid-energy.webp', href: 'https://aggridenergy.com/', ratio: 3.184, darkMono: 'silhouette', optical: 1.15 },
       { name: 'Fabworks', logo: '/images/sponsors/fabworks.webp', href: 'https://www.fabworks.com/', ratio: 6.507, optical: 0.9 },
       { name: 'AoPS Academy Bellevue', logo: '/images/sponsors/aops-academy-bellevue.webp', href: 'https://aopsacademy.org/campus/bellevue', ratio: 1.053, optical: 1.35 },
-      { name: 'Bernard Law Group', logo: '/images/sponsors/bernard-law-group.webp', href: 'https://www.bernardlawgroup.com/', ratio: 8.382 },
     ],
   },
   {
