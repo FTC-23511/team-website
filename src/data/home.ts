@@ -35,8 +35,6 @@ export const heroSlides = [
 // opaque: the logo carries its own background, so on the dark ground it just goes gray.
 // darkMono: how the monochrome mark reads on the dark ground. Default inverts dark artwork to light;
 //   'plain' keeps artwork that is already light (just gray), 'silhouette' makes a mid-tone wordmark white.
-// bare: on the home wall, no light plate fades in behind the lit logo, for artwork that already reads in its own
-//   colors on the dark ground (Molex's red); the plate would only show as a light box around it.
 // optical: the artwork's own correction, on both the home wall and the Sponsors page, so it reads as big as the
 //   other logos in its tier: thin or sparse artwork (small type, lots of empty space) is drawn larger, heavy bold
 //   artwork a little smaller. Set by eye against the tier's other logos; 1 when left out.
@@ -50,7 +48,6 @@ export type Sponsor = {
   caption?: boolean;
   opaque?: boolean;
   darkMono?: 'plain' | 'silhouette';
-  bare?: boolean;
   optical?: number;
   grow?: number;
 };
@@ -81,7 +78,7 @@ export const sponsorTiers: { tier: string; size: 'xl' | 'l' | 'm' | 's' | 'xs'; 
       { name: 'CodeWiz', logo: '/images/sponsors/codewiz.webp', href: 'https://codewiz.com/kirkland-wa/', ratio: 0.774 },
       { name: 'Pack of Parts FRC 1294', logo: '/images/sponsors/pack-of-parts-1294.webp', href: 'https://www.packofparts.org/', ratio: 1.102 },
       { name: 'Learner Labs', logo: '/images/sponsors/learner-labs.webp', href: 'https://learnerlabs.app/', ratio: 2.949 },
-      { name: 'Molex', logo: '/images/sponsors/molex.webp', href: 'https://www.molex.com/', ratio: 4.029, optical: 0.9, bare: true },
+      { name: 'Molex', logo: '/images/sponsors/molex.webp', href: 'https://www.molex.com/', ratio: 4.029, optical: 0.9 },
     ],
   },
   {
