@@ -79,7 +79,6 @@ Both the home logo wall (`src/components/home/Sponsors.astro`) and the `/sponsor
 - `optical`: optional visual-weight multiplier (default `1`) applied on both `/` and `/sponsors` — nudge up (`1.15`–`1.35`) for thin/light marks, down (`0.9`) for heavy bold wordmarks so peers in the same tier read equally weighted.
 - `grow`: optional multiplier on `/sponsors` only (used for Platinum/Diamond callouts).
 - `darkMono`: controls the resting monochrome appearance on the dark home wall. Default inverts dark artwork to light; use `'plain'` for already-light artwork, or `'silhouette'` (`brightness(0) invert(1)`) when mid-tone colors or dark gray text invert too dimly.
-- `bare: true`: skips the light hover plate on the home wall when the logo's real colors already read clearly on the dark ground (e.g., bright red/white marks).
 - `opaque: true`: for logos that carry their own solid background rectangle.
 - `caption: true`: prints the sponsor name underneath a wordless icon mark.
 
